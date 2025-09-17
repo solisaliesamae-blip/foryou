@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Birthday Book</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <style>
+    body {
+      margin: 0;
+      background: #f4efe6;
+      font-family: "Georgia", serif;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      touch-action: pan-y;
+      overflow: hidden;
+    }
+
+    .book {
+      width: 100vw;
+      height: 100vh;
+      perspective: 2000px;
+      position: relative;
+    }
+
+    .page {
+      width: 100vw;
+      height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: rotateY(180deg);
+      background: #fff;
+      border-radius: 12px;
+      border: 3px solid #5a3825;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.15),
+                  0 10px 25px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+      backface-visibility: hidden;
+      transform-origin: left center;
+      transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+      overflow: hidden;
+    }
+
+    .page-inner-scroll {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .page h1 {
+      font-family: "Brush Script MT", cursive;
+      font-size: clamp(2.5em, 7vw, 4em);
+      font-weight: bold;
+      margin: 0;
+      color: #5a3825;
+      text-align: center;
+      justify-content: center
+    }
+
+    #page1 h1 {
+      color: green;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    #cover h1 {
+      color: #5a3825;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .notebook {
+      background: repeating-linear-gradient(
+        white,
+        white 38px,
+        #cfd8dc 39px
+      );
+      background-size: 100% 40px;
+      border-left: 8px solid #ff5252;
+      text-align: left;
+      line-height: 1.8;
+      font-size: clamp(1em, 3.8vw, 1.2em);
+      font-family: "Allura", cursive;
+      color: #2f2f2f;
+      position: relative;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      width: 100%;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    .grid img {
+      width: 100%;
+      height: auto;
+      max-height: 180px;
+      border-radius: 10px;
+      border: 3px solid #5a3825;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(0.88);
+      transition: all 0.7s ease;
+    }
+
+    .grid img.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .end-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .end-page h1 {
+      color: #b71c1c;
+      font-size: clamp(2em, 6vw, 3em);
+      margin-bottom: 20px;
+    }
+
+    .end-page img {
+      width: 350px;
+      height: auto;
+      border-radius: 12px;
+      border: 3px solid #5a3825;
+    }
+
+    @media (min-width:1000px) {
+      .page {
+        max-width: 1000px;
+        max-height: 300vh;
+        margin: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="book" id="bookArea">
+    <!-- Cover -->
+    <div class="page" id="cover">
+      <div class="page-inner-scroll">
+        <h1>Open, this is for you</h1>
+      </div>
+    </div>
+
+    <!-- Page 1 -->
+    <div class="page" id="page1">
+      <div class="page-inner-scroll">
+        <h1>HAPPY BIRTHDAY BABY!</h1>
+      </div>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page notebook" id="page2">
+      <div class="page-inner-scroll">
+        <p>
+          Happy Birthday, my love!<br><br>
+          I know we are far from each other, but I want you to feel my love today and every day.
+          You are my baby, and you will always be my baby no matter what.
+          I am so thankful to have you in my life because you are loving, caring, handsome, funny, and playful.
+          You always make me smile even when we are apart, and you make me feel loved and safe in your own way.
+          I truly feel so lucky because I have a boyfriend like you.<br><br>
+
+          I am proud of you because you have dreams and goals in your life.
+          I know how hard you try, and I want you to know that I will always support you.
+          I believe in you, baby, and I know one day you will reach everything you want in life.
+          Please never give up because I will always be here for you, no matter how far we are.
+          You are my strength and my happiness, and I will always cheer for you.<br><br>
+
+          I’m sorry if I cannot give you a real gift right now because of our distance,
+          but I hope my words can show you how much you mean to me.
+          You are my greatest gift already, and my love for you is bigger than any present.
+          Distance is not easy, but I know our love is strong, and I promise you I will love you always.<br><br>
+
+          Now that you are 20, I hope you enjoy your special day.
+          Celebrate your life, baby, because you are such a blessing to me and to everyone around you.
+          I wish you good health, happiness, and success in everything you do.
+          I wish all your dreams come true.<br><br>
+
+          Always remember you are my forever.
+          I love you so much, and I will never stop loving you.
+          You are my baby, always and forever.
+          Take care of yourself, okay? I miss you so much, and I can’t wait for the day we will be together again.
+          Happy Birthday, my love!
+        </p>
+      </div>
+    </div>
+
+    <!-- Page 3 -->
+    <div class="page" id="page3">
+      <div class="page-inner-scroll">
+        <h1>THIS IS YOU MY BABY</h1>
+        <div class="grid" id="photoGrid">
+          <img src="baby.jpeg" alt="photo1">
+          <img src="2.jpg" alt="photo2">
+          <img src="3.jpg" alt="photo3">
+          <img src="4.jpg" alt="photo4">
+          <img src="5.jpeg" alt="photo5">
+          <img src="11.jpg" alt="photo11">
+          <img src="6.jpg" alt="photo6">
+          <img src="7.jpeg" alt="photo7">
+          <img src="12.jpg" alt="photo12">
+          <img src="9.jpeg" alt="photo9">
+          <img src="8.jpeg" alt="photo8">
+          <img src="1.jpg" alt="photo1">
+         
+        </div>
+      </div>
+    </div>
+
+    <!-- Page 4 (End) -->
+    <div class="page end-page" id="page4">
+      <div class="page-inner-scroll">
+        <h1>HAPPY 20TH BIRTHDAY BABY<br>THIS IS FOR YOU</h1>
+        <img src="i.png" alt="Tulip Bouquet">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let current = 0;
+    const pages = document.querySelectorAll(".page");
+
+    // show cover first
+    pages[0].style.transform = "rotateY(0deg)";
+
+    let startX = 0;
+    document.addEventListener("touchstart", e => {
+      startX = e.touches[0].clientX;
+    });
+
+    document.addEventListener("touchend", e => {
+      let endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) nextPage();   // swipe left
+      if (endX - startX > 50) prevPage();   // swipe right
+    });
+
+    document.addEventListener("click", e => {
+      if (e.clientX < window.innerWidth / 2) {
+        prevPage();
+      } else {
+        nextPage();
+      }
+    });
+
+    function nextPage() {
+      if (current < pages.length - 1) {
+        pages[current].style.transform = "rotateY(-180deg)";
+        current++;
+        pages[current].style.transform = "rotateY(0deg)";
+        if (current === pages.length - 2) showPhotos();
+      }
+    }
+
+    function prevPage() {
+      if (current > 0) {
+        pages[current].style.transform = "rotateY(180deg)";
+        current--;
+        pages[current].style.transform = "rotateY(0deg)";
+      }
+    }
+
+    function showPhotos() {
+      let photos = document.querySelectorAll("#photoGrid img");
+      photos.forEach((img, i) => {
+        setTimeout(() => img.classList.add("show"), i * 200);
+      });
+    }
+  </script>
+</body>
+</html>
